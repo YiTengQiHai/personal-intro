@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="YiTengQiHai 的个人介绍页面">
+<title>YiTengQiHai · 个人主页</title>
+<style>
+  :root {
+    --bg: #07111f;
+    --panel: rgba(15, 29, 51, 0.78);
+    --line: rgba(148, 197, 255, 0.16);
+    --text: #eaf3ff;
+    --muted: #9db2cc;
+    --accent: #5eead4;
+    --accent-2: #60a5fa;
+    --warm: #fbbf24;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    min-height: 100vh;
+    font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(900px 500px at 12% -10%, rgba(37, 99, 235, 0.35), transparent 60%),
+      radial-gradient(800px 500px at 95% 10%, rgba(45, 212, 191, 0.22), transparent 55%),
+      radial-gradient(700px 500px at 50% 110%, rgba(129, 140, 248, 0.20), transparent 60%),
+      var(--bg);
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent 75%);
+  }
+  .wrap {
+    position: relative;
+    width: min(1080px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 44px 0 56px;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 34px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 11px;
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    color: #04111f; font-weight: 900; font-size: 16px;
+    box-shadow: 0 10px 30px rgba(96, 165, 250, 0.35);
+  }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 13px; border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(10, 24, 42, 0.65);
+    color: var(--muted); font-size: 13px;
+    backdrop-filter: blur(10px);
+  }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.14);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0.04); } }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+    gap: 22px;
+    align-items: stretch;
+    margin-bottom: 22px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 26px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+  }
+  .hero-main { position: relative; overflow: hidden; }
+  .hero-main::after {
+    content: "";
+    position: absolute; right: -80px; top: -80px;
+    width: 230px; height: 230px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(94, 234, 212, 0.18), transparent 68%);
+    pointer-events: none;
+  }
+  .eyebrow {
+    color: var(--accent);
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 54px);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 14px;
+  }
+  .gradient-text {
+    background: linear-gradient(90deg, #ffffff 5%, #93c5fd 45%, #5eead4 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .lead {
+    color: #c8d8eb;
+    font-size: 16px;
+    line-height: 1.85;
+    max-width: 640px;
+    margin-bottom: 20px;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 12.5px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(147, 197, 253, 0.22);
+    background: rgba(30, 58, 95, 0.45);
+    color: #cfe4ff;
+  }
+  .hero-side {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+  }
+  .avatar-row { display: flex; align-items: center; gap: 16px; }
+  .avatar {
+    width: 76px; height: 76px; border-radius: 22px;
+    display: grid; place-items: center;
+    background: linear-gradient(145deg, rgba(96,165,250,0.28), rgba(94,234,212,0.2));
+    border: 1px solid rgba(147, 197, 253, 0.3);
+    font-size: 26px; font-weight: 800; color: #dff7ff;
+    letter-spacing: 0.04em;
+  }
+  .avatar-meta strong { display: block; font-size: 18px; margin-bottom: 5px; }
+  .avatar-meta span { color: var(--muted); font-size: 13px; }
+  .quick-list { display: grid; gap: 10px; }
+  .quick-item {
+    display: flex; justify-content: space-between; gap: 12px;
+    padding: 11px 13px; border-radius: 12px;
+    background: rgba(7, 18, 33, 0.5);
+    border: 1px solid rgba(148, 197, 255, 0.1);
+    font-size: 13px;
+  }
+  .quick-item span:first-child { color: var(--muted); }
+  .quick-item span:last-child { color: #dbeafe; font-weight: 600; text-align: right; }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+  .mini-card {
+    padding: 22px;
+    border-radius: 18px;
+    background: rgba(12, 26, 46, 0.66);
+    border: 1px solid var(--line);
+  }
+  .mini-icon {
+    width: 40px; height: 40px; border-radius: 12px;
+    display: grid; place-items: center;
+    background: rgba(96, 165, 250, 0.12);
+    border: 1px solid rgba(96, 165, 250, 0.2);
+    font-size: 18px; margin-bottom: 14px;
+  }
+  h2 { font-size: 18px; margin-bottom: 10px; }
+  .mini-card p { color: var(--muted); font-size: 13.5px; line-height: 1.75; }
+  .mini-card ul { list-style: none; display: grid; gap: 7px; margin-top: 8px; }
+  .mini-card li { color: #c8d8eb; font-size: 13.5px; line-height: 1.55; padding-left: 14px; position: relative; }
+  .mini-card li::before { content: "•"; position: absolute; left: 0; color: var(--accent); }
+
+  .section-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 20px; margin: 30px 0 14px;
+  }
+  .section-title::before {
+    content: ""; width: 4px; height: 20px; border-radius: 4px;
+    background: linear-gradient(180deg, var(--accent-2), var(--accent));
+  }
+  .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .project {
+    position: relative; overflow: hidden;
+    padding: 24px; border-radius: 18px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .project:hover { transform: translateY(-3px); border-color: rgba(94, 234, 212, 0.35); }
+  .project-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+  .project h3 { font-size: 17px; }
+  .project .badge {
+    font-size: 11.5px; padding: 4px 9px; border-radius: 999px;
+    color: #052e2b; background: var(--accent); font-weight: 700;
+  }
+  .project p { color: var(--muted); font-size: 13.5px; line-height: 1.75; margin-bottom: 12px; }
+  .project .stack { color: #93c5fd; font-size: 12.5px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+
+  footer {
+    margin-top: 34px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    color: var(--muted); font-size: 13px;
+  }
+  .footer-brand { color: #cfe4ff; font-weight: 600; }
+  .link { color: var(--accent); text-decoration: none; }
+  .link:hover { text-decoration: underline; }
+
+  .fade-up { animation: fadeUp 0.65s ease both; }
+  .delay-1 { animation-delay: 0.08s; }
+  .delay-2 { animation-delay: 0.16s; }
+  .delay-3 { animation-delay: 0.24s; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .projects { grid-template-columns: 1fr; }
+    .wrap { width: min(100% - 26px, 1080px); padding-top: 28px; }
+    .card { padding: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="brand-mark">YT</div>
+      <span>YiTengQiHai</span>
+    </div>
+    <div class="status-pill"><span class="dot"></span><span id="clock">在线 · 欢迎访问</span></div>
+  </header>
+
+  <section class="hero">
+    <div class="card hero-main fade-up">
+      <div class="eyebrow">Personal Homepage · 2026</div>
+      <h1>你好，我是 <span class="gradient-text">YiTengQiHai</span></h1>
+      <p class="lead">
+        一名热爱折腾的运维工程师和自动化工具开发者。喜欢用代码把重复的工作自动化，
+        关注 Linux 运维、Python 应用、内网穿透、私有服务部署与全栈开发。
+      </p>
+      <div class="tags">
+        <span class="tag">Linux 运维</span>
+        <span class="tag">Python</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">PySide6</span>
+        <span class="tag">Git / 自动同步</span>
+        <span class="tag">内网穿透 / VPN</span>
+        <span class="tag">自动化脚本</span>
+      </div>
+    </div>
+
+    <div class="card hero-side fade-up delay-1">
+      <div class="avatar-row">
+        <div class="avatar">YT</div>
+        <div class="avatar-meta">
+          <strong>YiTengQiHai</strong>
+          <span>运维 / 自动化工具爱好者</span>
+        </div>
+      </div>
+      <div class="quick-list">
+        <div class="quick-item"><span>所在地</span><span>中国 · 成都</span></div>
+        <div class="quick-item"><span>关注方向</span><span>DevOps / 自动化工具</span></div>
+        <div class="quick-item"><span>常用语言</span><span>Python / Shell</span></div>
+        <div class="quick-item"><span>当前状态</span><span>持续折腾中</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-3">
+    <div class="mini-card fade-up delay-1">
+      <div class="mini-icon">🛠️</div>
+      <h2>我在做什么</h2>
+      <ul>
+        <li>把重复的运维操作写成可靠的自动化脚本</li>
+        <li>开发实用的桌面端与 Web 小工具</li>
+        <li>维护私有服务、备份链路与内网穿透</li>
+      </ul>
+    </div>
+    <div class="mini-card fade-up delay-2">
+      <div class="mini-icon">⚙️</div>
+      <h2>技术关键词</h2>
+      <ul>
+        <li>Linux / 宝塔面板 / FRP / OpenVPN</li>
+        <li>Python / PySide6 / FastAPI / Git</li>
+        <li>自动同步 / 日志记录 / 仓库托管</li>
+      </ul>
+    </div>
+    <div class="mini-card fade-up delay-3">
+      <div class="mini-icon">🚀</div>
+      <h2>这个页面的意义</h2>
+      <p>
+        这是使用 GitManager「外网一键托管」自动上传到 GitHub 并部署到 GitHub Pages 的个人介绍测试页，
+        用于验证真实外网访问和在线运行效果。
+      </p>
+    </div>
+  </section>
+
+  <div class="section-title">项目与作品</div>
+  <section class="projects">
+    <article class="project fade-up delay-1">
+      <div class="project-top">
+        <h3>GitManager 一键同步工具</h3>
+        <span class="badge">自研</span>
+      </div>
+      <p>
+        一款桌面端 Git 一键同步工具，支持文件夹 / Git / FTP 后台自动同步、实时速度与进度显示、
+        多平台仓库管理、密钥巡检，以及真实外网一键托管。
+      </p>
+      <div class="stack">Python · PySide6 · Git · FTP · GitHub API · GitHub Pages</div>
+    </article>
+    <article class="project fade-up delay-2">
+      <div class="project-top">
+        <h3>个人实验室</h3>
+        <span class="badge">持续更新</span>
+      </div>
+      <p>
+        记录内网服务部署、自动化脚本、私有云盘与网络隧道实践，
+        让技术真正服务于日常工作和生活。
+      </p>
+      <div class="stack">Linux · Python · FastAPI · FRP · Nginx</div>
+    </article>
+  </section>
+
+  <footer>
+    <div><span class="footer-brand">YiTengQiHai</span> · 个人介绍测试页面</div>
+    <div>由 GitManager 外网一键托管部署 · <span id="year">2026</span> · <a class="link" href="https://github.com/YiTengQiHai" target="_blank" rel="noreferrer">GitHub</a></div>
+  </footer>
+</div>
+<script>
+  (function () {
+    var now = new Date();
+    var clock = document.getElementById("clock");
+    if (clock) {
+      var pad = function (n) { return n < 10 ? "0" + n : "" + n; };
+      clock.textContent = "在线 · " + now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()) + " " + pad(now.getHours()) + ":" + pad(now.getMinutes());
+    }
+    var year = document.getElementById("year");
+    if (year) year.textContent = String(now.getFullYear());
+  })();
+</script>
+</body>
+</html>
